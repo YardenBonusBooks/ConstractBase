@@ -1,0 +1,112 @@
+{
+	"name": "Main_Event",
+	"events": [
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Audio",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 150236103458209
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 866146866606073,
+							"parameters": {
+								"audio-file": "Music1",
+								"loop": "looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						}
+					],
+					"sid": 744523519363020
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 971341227355811,
+							"parameters": {
+								"object": "AudioBut",
+								"type": "start"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-silent",
+							"objectClass": "Audio",
+							"sid": 238145431023288,
+							"parameters": {
+								"mode": "toggle-silent"
+							}
+						}
+					],
+					"sid": 656832915670047,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-silent",
+									"objectClass": "Audio",
+									"sid": 374119507679918
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "AudioBut",
+									"sid": 151681242096554,
+									"parameters": {
+										"animation": "\"Silence\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 889550342703119
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 373905624626464
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "AudioBut",
+									"sid": 787494136227309,
+									"parameters": {
+										"animation": "\"Play\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 674142456794027
+						}
+					]
+				}
+			],
+			"sid": 181595991513495
+		}
+	],
+	"sid": 206302800434080
+}
